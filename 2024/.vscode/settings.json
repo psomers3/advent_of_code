@@ -70,7 +70,7 @@
     },
     "cmake.debugConfig": {
         "args": [
-            "../input_files/day12.txt"
+            "../input_files/day13_test.txt"
         ]
     },
     "C_Cpp.default.compilerPath": "/usr/bin/clang++",
