@@ -1,3 +1,3 @@
-load("//tools:aoc.bzl", "aoc_year")
+load("//common:aoc.bzl", "aoc_year")
 
 aoc_year()
