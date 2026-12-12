@@ -1,28 +1,21 @@
 #include "file_loading.h"
+#include <map>
+#include <regex>
+#include <set>
 #include <string>
 #include <vector>
-#include <regex>
-#include <map>
-#include <set>
 
 typedef std::tuple<int, int> position;
 typedef std::tuple<int, int, int> PerimeterPiece;
 
-int get_area_and_perim(
-    char c,
-    int i,
-    int j,
-    int side,
-    std::vector<std::vector<char>> &garden,
-    std::set<position> &visited,
-    std::set<PerimeterPiece> &perimeter_pieces)
+int get_area_and_perim(char c, int i, int j, int side, std::vector<std::vector<char>> &garden,
+                       std::set<position> &visited, std::set<PerimeterPiece> &perimeter_pieces)
 {
-    if (visited.contains({i, j}))
-    {
+    if (visited.contains({i, j})) {
         return 0;
     }
-    if (i < 0 || j < 0 || i >= garden.size() || j >= garden.at(0).size() || garden.at(i).at(j) != c)
-    {
+    if (i < 0 || j < 0 || i >= garden.size() || j >= garden.at(0).size() ||
+        garden.at(i).at(j) != c) {
         perimeter_pieces.insert({i, j, side});
         return 0;
     }
@@ -43,26 +36,25 @@ int number_of_sides(std::set<PerimeterPiece> perimeter_pieces)
     std::vector<PerimeterPiece> side;
     int num_pieces;
 
-    while (perimeter_pieces.size() > 0)
-    {
+    while (perimeter_pieces.size() > 0) {
         num_pieces = perimeter_pieces.size();
         side.clear();
         side.push_back(*perimeter_pieces.begin());
         perimeter_pieces.erase(perimeter_pieces.begin());
         if (std::get<2>(side.at(0)) == -1)
             continue;
-        while (num_pieces != perimeter_pieces.size())
-        {
+        while (num_pieces != perimeter_pieces.size()) {
             num_pieces = perimeter_pieces.size();
-            for (auto existing_perim_piece : side)
-            {
-                for (auto p : perimeter_pieces)
-                {
-                    if (std::abs(std::get<0>(p) - std::get<0>(existing_perim_piece)) > 1 || std::abs(std::get<1>(p) - std::get<1>(existing_perim_piece)) > 1)
+            for (auto existing_perim_piece : side) {
+                for (auto p : perimeter_pieces) {
+                    if (std::abs(std::get<0>(p) - std::get<0>(existing_perim_piece)) > 1 ||
+                        std::abs(std::get<1>(p) - std::get<1>(existing_perim_piece)) > 1)
                         continue;
-                    if (std::abs(std::get<0>(p) - std::get<0>(existing_perim_piece)) == 1 && std::get<1>(p) - std::get<1>(existing_perim_piece) != 0)
+                    if (std::abs(std::get<0>(p) - std::get<0>(existing_perim_piece)) == 1 &&
+                        std::get<1>(p) - std::get<1>(existing_perim_piece) != 0)
                         continue;
-                    if (std::abs(std::get<0>(p) - std::get<0>(existing_perim_piece)) == 1 && std::get<1>(p) - std::get<1>(existing_perim_piece) != 0)
+                    if (std::abs(std::get<0>(p) - std::get<0>(existing_perim_piece)) == 1 &&
+                        std::get<1>(p) - std::get<1>(existing_perim_piece) != 0)
                         continue;
                     if (std::get<2>(existing_perim_piece) != std::get<2>(p))
                         continue;
@@ -75,8 +67,7 @@ int number_of_sides(std::set<PerimeterPiece> perimeter_pieces)
                     side.push_back(p);
                 }
             }
-            for (auto p : side)
-            {
+            for (auto p : side) {
                 if (perimeter_pieces.find(p) != perimeter_pieces.end())
                     perimeter_pieces.erase(perimeter_pieces.find(p));
             }
@@ -98,21 +89,18 @@ int main(int argc, char *argv[])
     std::string line;
     std::istringstream iss(file_contents);
     std::vector<char> row;
-    while (std::getline(iss, line))
-    {
+    while (std::getline(iss, line)) {
         garden.push_back(std::vector<char>(line.begin(), line.end()));
     }
     std::set<std::tuple<int, int>> visited;
     std::set<PerimeterPiece> perimeter_pieces;
-    for (int i = 0; i < garden.size(); i++)
-    {
-        for (int j = 0; j < garden.at(0).size(); j++)
-        {
-            if (garden.at(i).at(j) != '.')
-            {
+    for (int i = 0; i < garden.size(); i++) {
+        for (int j = 0; j < garden.at(0).size(); j++) {
+            if (garden.at(i).at(j) != '.') {
                 visited.clear();
                 perimeter_pieces.clear();
-                area = get_area_and_perim(garden.at(i).at(j), i, j, -1, garden, visited, perimeter_pieces);
+                area = get_area_and_perim(garden.at(i).at(j), i, j, -1, garden, visited,
+                                          perimeter_pieces);
                 total_part_1 += area * perimeter_pieces.size();
                 total_part_2 += area * number_of_sides(perimeter_pieces);
             }

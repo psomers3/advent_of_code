@@ -1,10 +1,10 @@
 #include "file_loading.h"
+#include <map>
+#include <ranges>
+#include <regex>
+#include <set>
 #include <string>
 #include <vector>
-#include <regex>
-#include <map>
-#include <set>
-#include <ranges>
 
 typedef std::tuple<int, int, int> Button;
 typedef std::tuple<int, int> Position;
@@ -33,28 +33,25 @@ void play_game(std::string game_text, long &total, long offset)
     long goal_x = std::get<0>(final_pos) + offset;
     long goal_y = std::get<1>(final_pos) + offset;
     long new_cost = 0;
-    
-    while (positions_cost.size() > 0)
-    {
-        for (auto &key_val : positions_cost)
-        {
-            for (auto button : {a_button, b_button})
-            {
+
+    while (positions_cost.size() > 0) {
+        for (auto &key_val : positions_cost) {
+            for (auto button : {a_button, b_button}) {
                 new_x = std::get<0>(key_val.first) + std::get<0>(button);
                 new_y = std::get<1>(key_val.first) + std::get<1>(button);
                 new_cost = key_val.second + std::get<2>(button);
-                if (new_x < goal_x && new_y < goal_y){
+                if (new_x < goal_x && new_y < goal_y) {
                     new_positions[{new_x, new_y}] = new_cost;
                     continue;
                 }
-                if (goal_x % new_x  == 0 && goal_y % new_y == 0){
-                    final_options.push_back(new_cost * (goal_x/new_x));
+                if (goal_x % new_x == 0 && goal_y % new_y == 0) {
+                    final_options.push_back(new_cost * (goal_x / new_x));
                     continue;
                 }
-                if (new_x == goal_x && new_y == goal_y){
+                if (new_x == goal_x && new_y == goal_y) {
                     final_options.push_back(new_cost);
                     continue;
-                }                
+                }
             }
         }
         positions_cost.clear();
@@ -78,8 +75,7 @@ int main(int argc, char *argv[])
     std::string content_copy = file_contents;
     std::regex game_extractor_re("Button A.*\n.*\n.*\n");
 
-    while (std::regex_search(content_copy, match, game_extractor_re))
-    {
+    while (std::regex_search(content_copy, match, game_extractor_re)) {
         play_game(match.str(), total_part_1, 0);
         // play_game(match.str(), total_part_2, 10000000000000);
         content_copy = match.suffix();

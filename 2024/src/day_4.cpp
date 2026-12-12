@@ -12,14 +12,12 @@ int main(int argc, char *argv[])
 
     std::string line;
     std::istringstream iss(file_contents);
-    while (std::getline(iss, line))
-    {
+    while (std::getline(iss, line)) {
         std::string modded_line = "..." + line + "...";
         letters.push_back(std::vector<char>(modded_line.begin(), modded_line.end()));
     }
     int length = letters.at(0).size();
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         std::string padding = std::string(length, '.');
         letters.insert(letters.begin(), std::vector<char>(padding.begin(), padding.end()));
         letters.push_back(std::vector<char>(padding.begin(), padding.end()));
@@ -40,20 +38,15 @@ int main(int argc, char *argv[])
         {-1, 1, 1, -1},
     });
 
-    for (int i = 3; i < length - 3; i++)
-    {
-        for (int j = 3; j < letters.size() - 3; j++)
-        {
-            if (letters.at(i).at(j) == 'X')
-            {
-                for (auto positions : positions_to_check)
-                {
+    for (int i = 3; i < length - 3; i++) {
+        for (int j = 3; j < letters.size() - 3; j++) {
+            if (letters.at(i).at(j) == 'X') {
+                for (auto positions : positions_to_check) {
                     if ("MAS" == std::string({
                                      letters.at(i + positions.at(0)).at(j + positions.at(1)),
                                      letters.at(i + positions.at(2)).at(j + positions.at(3)),
                                      letters.at(i + positions.at(4)).at(j + positions.at(5)),
-                                 }))
-                    {
+                                 })) {
                         total_part_1++;
                     }
                 }
@@ -63,8 +56,7 @@ int main(int argc, char *argv[])
                 continue;
             std::string x1({letters.at(i - 1).at(j - 1), letters.at(i + 1).at(j + 1)});
             std::string x2({letters.at(i - 1).at(j + 1), letters.at(i + 1).at(j - 1)});
-            if (x1 == "MS" || x1 == "SM")
-            {
+            if (x1 == "MS" || x1 == "SM") {
                 if (x2 == "MS" || x2 == "SM")
                     total_part_2++;
             }

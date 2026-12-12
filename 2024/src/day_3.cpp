@@ -1,9 +1,9 @@
 #include "file_loading.h"
+#include <map>
+#include <regex>
+#include <set>
 #include <string>
 #include <vector>
-#include <regex>
-#include <map>
-#include <set>
 
 int main(int argc, char *argv[])
 {
@@ -18,8 +18,7 @@ int main(int argc, char *argv[])
     std::string content_copy = file_contents;
     std::vector<std::tuple<int, std::string>> op_ranges = {{0, "do()"}};
 
-    while (std::regex_search(content_copy, match, op_extractor))
-    {
+    while (std::regex_search(content_copy, match, op_extractor)) {
         curr_pos += match.position() + match.str().length();
         op_ranges.push_back({curr_pos, match.str()});
         content_copy = match.suffix();
@@ -27,13 +26,12 @@ int main(int argc, char *argv[])
     op_ranges.push_back({file_contents.size(), "do()"});
     curr_pos = 0;
     content_copy = file_contents;
-    while (std::regex_search(content_copy, match, number_extractor))
-    {
+    while (std::regex_search(content_copy, match, number_extractor)) {
         curr_pos += match.position() + match.str().length();
-        for (int i = 0; i < op_ranges.size() - 1; i++)
-        {
-            if (curr_pos >= std::get<0>(op_ranges.at(i)) && curr_pos < std::get<0>(op_ranges.at(i + 1)) && "do()" == std::get<1>(op_ranges.at(i)))
-            {
+        for (int i = 0; i < op_ranges.size() - 1; i++) {
+            if (curr_pos >= std::get<0>(op_ranges.at(i)) &&
+                curr_pos < std::get<0>(op_ranges.at(i + 1)) &&
+                "do()" == std::get<1>(op_ranges.at(i))) {
                 total_part_2 += std::stoi(match[1]) * std::stoi(match[2]);
                 break;
             }
