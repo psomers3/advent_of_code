@@ -1,0 +1,9 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "file_loading",
+    srcs = ["file_loading.cpp"],
+    hdrs = ["file_loading.h"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)

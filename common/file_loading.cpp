@@ -1,6 +1,7 @@
 #include "file_loading.h"
 #include <vector>
 #include <stdexcept>
+#include <cstdlib>
 
 std::string get_file(int argc, char* argv[]){
     std::vector<std::string> args(argv + 1, argv + argc);
@@ -9,7 +10,15 @@ std::string get_file(int argc, char* argv[]){
         exit(0);
     }
 
-    std::string input_file = args.at(0);
+    // Use the last argument so `bazel run //YEAR:day_N -- other.txt` overrides
+    // the default input that Bazel passes first.
+    std::string input_file = args.back();
+    // `bazel run` executes from the runfiles tree; resolve paths the user typed
+    // relative to the directory they ran the command from.
+    const char* user_dir = std::getenv("BUILD_WORKING_DIRECTORY");
+    if (user_dir != nullptr && args.size() > 1 && !input_file.empty() && input_file[0] != '/'){
+        input_file = std::string(user_dir) + "/" + input_file;
+    }
     std::cout <<"got file: "<< input_file << std::endl;
     return input_file;
 }
