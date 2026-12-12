@@ -1,0 +1,8 @@
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+
+# bazel run //:format          format every C++ file in place
+# bazel run //:format -- --check  only list files that need formatting
+sh_binary(
+    name = "format",
+    srcs = ["//common:format.sh"],
+)
