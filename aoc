@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run a day's solution.
+#
+#   ./aoc 2026 3            -> 2026/input_files/day_3.txt
+#   ./aoc 2026 3 test       -> 2026/input_files/test.txt
+#   ./aoc 2026 3 some/file  -> that file
+set -euo pipefail
+
+usage() { echo "usage: ./aoc <year> <day> [input]" >&2; exit 1; }
+[[ $# -ge 2 && $# -le 3 ]] || usage
+
+year="$1"
+day="$2"
+root="$(cd "$(dirname "$0")" && pwd)"
+
+if [[ $# -eq 3 ]]; then
+  if [[ -f "$3" ]]; then
+    input="$3"
+  elif [[ -f "$root/$year/input_files/$3" ]]; then
+    input="$root/$year/input_files/$3"
+  else
+    input="$root/$year/input_files/$3.txt"
+  fi
+else
+  input="$root/$year/input_files/day_$day.txt"
+fi
+[[ -f "$input" ]] || { echo "no input file: $input" >&2; exit 1; }
+
+# Absolute path, so it works whatever folder you run this from.
+input="$(cd "$(dirname "$input")" && pwd)/$(basename "$input")"
+
+cd "$root"
+exec bazel run --ui_event_filters=-info,-stdout --noshow_progress --show_result=0 "//$year:day_$day" -- "$input"
