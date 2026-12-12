@@ -1,0 +1,42 @@
+{
+    // The "current day" tasks work out the Bazel target from the open file:
+    // 2026/src/day_3.cpp -> //2026:day_3
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "bazel: build current day",
+            "type": "shell",
+            "command": "bazel build \"//$(dirname '${relativeFileDirname}'):${fileBasenameNoExtension}\"",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}"] }
+        },
+        {
+            "label": "bazel: run current day",
+            "type": "shell",
+            "command": "bazel run \"//$(dirname '${relativeFileDirname}'):${fileBasenameNoExtension}\"",
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}"] }
+        },
+        {
+            "label": "bazel: build current day (debug)",
+            "type": "shell",
+            "command": "bazel build --config=debug \"//$(dirname '${relativeFileDirname}'):${fileBasenameNoExtension}\"",
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}"] }
+        },
+        {
+            "label": "bazel: build everything",
+            "type": "shell",
+            "command": "bazel build //...",
+            "problemMatcher": { "base": "$gcc", "fileLocation": ["relative", "${workspaceFolder}"] }
+        },
+        {
+            "label": "new day",
+            "type": "shell",
+            "command": "common/new_day.sh ${input:day} ${input:year}",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        { "id": "day", "type": "promptString", "description": "Day number" },
+        { "id": "year", "type": "promptString", "description": "Year (blank = this year)", "default": "" }
+    ]
+}

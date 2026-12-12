@@ -1,0 +1,40 @@
+{
+    // Debugs the day whose .cpp file is open. Needs the CodeLLDB extension.
+    // The program path goes through `target create` because bazel-bin/YEAR/src
+    // doesn't exist on disk; LLDB tidies the `..` away itself.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug current day",
+            "type": "lldb",
+            "request": "launch",
+            "preLaunchTask": "bazel: build current day (debug)",
+            "targetCreateCommands": [
+                "target create \"${workspaceFolder}/bazel-bin/${relativeFileDirname}/../${fileBasenameNoExtension}\""
+            ],
+            "cwd": "${fileDirname}/..",
+            "args": ["input_files/${fileBasenameNoExtension}.txt"],
+            "sourceMap": { ".": "${workspaceFolder}" }
+        },
+        {
+            "name": "Debug current day (choose input)",
+            "type": "lldb",
+            "request": "launch",
+            "preLaunchTask": "bazel: build current day (debug)",
+            "targetCreateCommands": [
+                "target create \"${workspaceFolder}/bazel-bin/${relativeFileDirname}/../${fileBasenameNoExtension}\""
+            ],
+            "cwd": "${fileDirname}/..",
+            "args": ["${input:inputFile}"],
+            "sourceMap": { ".": "${workspaceFolder}" }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "inputFile",
+            "type": "promptString",
+            "description": "Input file, relative to the year folder",
+            "default": "input_files/test.txt"
+        }
+    ]
+}

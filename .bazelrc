@@ -1,2 +1,7 @@
 build --cxxopt=-std=c++20 --host_cxxopt=-std=c++20
 build --cxxopt=-Wno-sign-compare
+
+# `--config=debug` is what VS Code's debugger builds with: no optimisation,
+# no sandbox (so the debug info points at object files that still exist) and
+# source paths relative to the workspace (so one sourceMap works anywhere).
+build:debug -c dbg --spawn_strategy=local --copt=-fdebug-compilation-dir=.

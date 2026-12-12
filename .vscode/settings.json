@@ -68,10 +68,18 @@
         "queue": "cpp",
         "stack": "cpp"
     },
-    "cmake.debugConfig": {
-        "args": [
-            "../input_files/day13_test.txt"
-        ]
-    },
     "C_Cpp.default.compilerPath": "/usr/bin/clang++",
+    "C_Cpp.default.cppStandard": "c++20",
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/common"
+    ],
+    "files.exclude": {
+        "bazel-*": true
+    },
+    "search.exclude": {
+        "bazel-*": true
+    },
+    "files.watcherExclude": {
+        "**/bazel-*/**": true
+    }
 }
