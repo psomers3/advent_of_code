@@ -1,0 +1,10 @@
+# Matches the existing style: 4-space indents, function braces on their own
+# line, everything else on the same line.
+BasedOnStyle: LLVM
+ColumnLimit: 100
+IndentWidth: 4
+AccessModifierOffset: -4
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+AllowShortFunctionsOnASingleLine: Empty
