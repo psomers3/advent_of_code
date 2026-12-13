@@ -1,6 +1,10 @@
 {
-    "C_Cpp.intelliSenseEngine": "default",
-    "C_Cpp.default.intelliSenseMode": "macos-clang-arm64",
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.path": "/usr/bin/clangd",
+    "clangd.arguments": [
+        "--header-insertion=never",
+        "--background-index"
+    ],
     "files.associations": {
         "vector": "cpp",
         "__bit_reference": "cpp",
@@ -70,11 +74,6 @@
         "queue": "cpp",
         "stack": "cpp"
     },
-    "C_Cpp.default.compilerPath": "/usr/bin/clang++",
-    "C_Cpp.default.cppStandard": "c++20",
-    "C_Cpp.default.includePath": [
-        "${workspaceFolder}/common"
-    ],
     "files.exclude": {
         "bazel-*": true
     },
@@ -84,14 +83,15 @@
     "files.watcherExclude": {
         "**/bazel-*/**": true
     },
-    "C_Cpp.formatting": "clangFormat",
-    "C_Cpp.clang_format_style": "file",
-    "C_Cpp.clang_format_fallbackStyle": "none",
     "[cpp]": {
-        "editor.defaultFormatter": "ms-vscode.cpptools",
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
         "editor.formatOnSave": true
     },
     "editor.rulers": [
         100
-    ]
+    ],
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
+    }
 }
