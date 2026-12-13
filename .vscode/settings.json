@@ -1,4 +1,6 @@
 {
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.default.intelliSenseMode": "macos-clang-arm64",
     "files.associations": {
         "vector": "cpp",
         "__bit_reference": "cpp",
